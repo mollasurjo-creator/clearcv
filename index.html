@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearCV — Free Automatic Resume Builder</title>
+  <meta name="description" content="Enter or paste your details and instantly get a clean, professional resume you can save as PDF or HTML for free." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top App Bar (hidden when printing) -->
+  <header class="app-header no-print">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="8" y1="13" x2="16" y2="13" />
+          <line x1="8" y1="17" x2="13" y2="17" />
+        </svg>
+      </div>
+      <div>
+        <span class="brand-name">ClearCV</span>
+        <span class="brand-badge">100% Free · No Login</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-soft" id="openPasteModalBtn" title="Paste your details in one message to auto-fill your resume">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.5L18.5 9.5l-4.6 2L12 16l-1.9-4.5-4.6-2 4.6-2z"/></svg>
+        Auto-Fill from Message
+      </button>
+      <button class="btn btn-ghost" id="sampleBtn" title="Load a sample resume">Try Sample</button>
+      <button class="btn btn-outline" id="downloadHtmlBtn">Download HTML</button>
+      <button class="btn btn-primary" id="printPdfBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Save as PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Editor Panel -->
+    <aside class="editor-panel no-print" aria-label="Resume Details Form">
+      <!-- Intro helper banner -->
+      <div class="helper-strip">
+        <div>
+          <strong>Send your details → Get your resume instantly</strong>
+          <p>Type below or paste a message with your info. Every change updates your resume live for free.</p>
+        </div>
+        <button class="btn btn-sm btn-soft" id="quickPasteBannerBtn">Paste Message</button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="tab-bar" role="tablist" aria-label="Form sections">
+        <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="personal">Personal</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="experience">Experience</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="education">Education</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="skills">Skills</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="style">Design</button>
+      </nav>
+
+      <div class="editor-scroll">
+        <!-- Tab 1: Personal -->
+        <section class="tab-panel is-active" data-panel="personal">
+          <div class="grid-2">
+            <label class="field">
+              <span>Full Name *</span>
+              <input type="text" id="fullName" placeholder="e.g. Priya Sharma" />
+            </label>
+            <label class="field">
+              <span>Job Title / Role *</span>
+              <input type="text" id="jobTitle" placeholder="e.g. Web Developer" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Email Address</span>
+              <input type="email" id="email" placeholder="you@email.com" />
+            </label>
+            <label class="field">
+              <span>Phone Number</span>
+              <input type="tel" id="phone" placeholder="+1 555 010 9988" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>City, Country</span>
+              <input type="text" id="location" placeholder="e.g. Austin, USA" />
+            </label>
+            <label class="field">
+              <span>Website / LinkedIn</span>
+              <input type="text" id="website" placeholder="linkedin.com/in/yourname" />
+            </label>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <span>Professional Summary</span>
+              <button type="button" class="link-btn" id="autoSummaryBtn">✨ Auto-write from my details</button>
+            </div>
+            <textarea id="summary" rows="4" placeholder="Write 2–3 short lines about your background, strengths, and the role you want..."></textarea>
+          </div>
+
+          <div class="panel-footer-tip">
+            <span>Saved automatically in your browser. Zero data is sent anywhere.</span>
+            <button type="button" class="link-btn danger" id="clearAllBtn">Clear All</button>
+          </div>
+        </section>
+
+        <!-- Tab 2: Experience -->
+        <section class="tab-panel" data-panel="experience">
+          <div class="section-intro">
+            <h3>Work Experience</h3>
+            <p>Add your jobs, internships, or freelance work (most recent first).</p>
+          </div>
+          <div id="experienceList" class="entry-list"></div>
+          <button type="button" class="btn btn-outline add-btn" id="addExpBtn">+ Add Job or Internship</button>
+        </section>
+
+        <!-- Tab 3: Education -->
+        <section class="tab-panel" data-panel="education">
+          <div class="section-intro">
+            <h3>Education</h3>
+            <p>Add your degree, college, school, or training program.</p>
+          </div>
+          <div id="educationList" class="entry-list"></div>
+          <button type="button" class="btn btn-outline add-btn" id="addEduBtn">+ Add Education</button>
+        </section>
+
+        <!-- Tab 4: Skills & Extras -->
+        <section class="tab-panel" data-panel="skills">
+          <div class="field">
+            <span>Skills (separate with commas)</span>
+            <textarea id="skillsInput" rows="3" placeholder="HTML, CSS, JavaScript, Communication, Excel, Project Management"></textarea>
+          </div>
+          <div class="field">
+            <span>Projects / Key Achievements (one per line)</span>
+            <textarea id="projectsInput" rows="4" placeholder="Built a personal portfolio website with fast mobile layout&#10;Organized a college tech event with 200+ attendees"></textarea>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Languages</span>
+              <input type="text" id="languagesInput" placeholder="English, Hindi, Spanish" />
+            </label>
+            <label class="field">
+              <span>Certificates / Awards</span>
+              <input type="text" id="certsInput" placeholder="Google UX Certificate, First Class Honors" />
+            </label>
+          </div>
+        </section>
+
+        <!-- Tab 5: Design -->
+        <section class="tab-panel" data-panel="style">
+          <div class="field">
+            <span>Choose Resume Template</span>
+            <div class="template-grid">
+              <button type="button" class="tpl-card is-active" data-tpl="classic">
+                <div class="tpl-thumb tpl-thumb-classic"><i></i><b></b><s></s><s></s></div>
+                <span>Modern Classic</span>
+              </button>
+              <button type="button" class="tpl-card" data-tpl="sidebar">
+                <div class="tpl-thumb tpl-thumb-sidebar"><em></em><div><i></i><s></s><s></s></div></div>
+                <span>Sidebar Split</span>
+              </button>
+              <button type="button" class="tpl-card" data-tpl="executive">
+                <div class="tpl-thumb tpl-thumb-executive"><i class="center"></i><s></s><s></s><s></s></div>
+                <span>Clean Serif</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Accent Color</span>
+            <div class="color-row">
+              <button type="button" class="color-dot is-active" data-color="#1E3A5F" style="background:#1E3A5F" title="Navy Blue"></button>
+              <button type="button" class="color-dot" data-color="#1F513F" style="background:#1F513F" title="Forest Green"></button>
+              <button type="button" class="color-dot" data-color="#6B2737" style="background:#6B2737" title="Deep Burgundy"></button>
+              <button type="button" class="color-dot" data-color="#1F2937" style="background:#1F2937" title="Charcoal Black"></button>
+              <button type="button" class="color-dot" data-color="#8C6239" style="background:#8C6239" title="Warm Bronze"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Text Style</span>
+            <div class="seg-row">
+              <button type="button" class="seg-btn is-active" data-font="sans">Clean Sans</button>
+              <button type="button" class="seg-btn" data-font="serif">Classic Serif</button>
+            </div>
+          </div>
+
+          <div class="export-box">
+            <strong>Ready to export?</strong>
+            <p>Everything is 100% free with zero watermarks.</p>
+            <div class="export-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="panelPdfBtn">Save as PDF</button>
+              <button type="button" class="btn btn-outline btn-sm" id="copyTextBtn">Copy Plain Text</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Right Live Resume Preview -->
+    <main class="preview-panel" aria-label="Live Resume Preview">
+      <div class="preview-toolbar no-print">
+        <div class="preview-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Live Resume Preview</span>
+          <span class="completion-pill" id="completionPill">100% Ready</span>
+        </div>
+        <div class="preview-tools">
+          <button type="button" class="tool-btn" id="copyTextTopBtn">Copy Text</button>
+          <button type="button" class="tool-btn is-active" id="zoomFitBtn">Fit</button>
+          <button type="button" class="tool-btn" id="zoomFullBtn">100%</button>
+        </div>
+      </div>
+
+      <div class="paper-stage" id="paperStage">
+        <article class="resume-sheet tpl-classic font-sans" id="resumeSheet">
+          <!-- Live generated resume renders here -->
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- Smart Auto-Fill Modal ("Send my details -> give me a resume") -->
+  <div class="modal-backdrop no-print" id="pasteModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pasteModalTitle">
+      <button type="button" class="modal-close" id="closePasteModal" aria-label="Close">✕</button>
+      <span class="modal-eyebrow">SMART AUTO-FILL · FREE</span>
+      <h2 id="pasteModalTitle">Send your details in one message</h2>
+      <p class="modal-desc">Paste your info in plain English below. ClearCV automatically pulls out your name, contact info, role, skills, education, and experience to build your resume immediately.</p>
+
+      <textarea id="rawDetailsInput" rows="8" placeholder="Example:
+Name: Alex Rivera
+Role: Frontend Developer
+Email: alex.rivera@email.com
+Phone: +1 555 234 5678
+Location: Chicago, USA
+Website: linkedin.com/in/alexrivera
+Skills: HTML, CSS, JavaScript, React, Figma, Git
+Education: B.S. in Computer Science, University of Illinois, 2024
+Experience: Junior Web Developer at BrightWeb Studio (2024 - Present)
+- Built responsive websites for 12 small business clients
+- Improved mobile page load speed by 40%"></textarea>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="insertExamplePasteBtn">Fill Example Text</button>
+        <button type="button" class="btn btn-primary" id="generateFromPasteBtn">Generate My Resume ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

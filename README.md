@@ -1,14 +1,17 @@
 # ClearCV — Free Automatic Resume Builder
 
-A 100% free, plain-English resume builder that runs right in your browser. Enter your details or paste them in one message to automatically generate a clean, print-ready resume.
+A free, plain-English resume builder that turns your details into a clean, print-ready resume right inside your browser. No login, no fees, and no data leaves your device.
 
 ## Features
-- **Smart Auto-Fill from Message** — Paste your info in plain English and fill the resume automatically.
-- **3 Clean Templates** — Modern Classic, Sidebar Split, and Clean Serif.
-- **Live Editing** — Customize text, accent colors, and font style with instant preview.
-- **100% Free & Private** — Saves locally in your browser. Export as **PDF** (Print), **standalone HTML**, or **plain text**.
+- **Auto-Fill from Message**: Paste your details in plain English and generate a structured resume instantly.
+- **Step-by-Step Editor**: Edit Personal info, Work Experience, Education, Skills, Projects, Languages, and Certificates with live preview.
+- **Auto-Write Summary**: Generate a clear professional summary directly from your role, skills, and education.
+- **3 Clean Templates**: *Modern Classic*, *Sidebar Split*, and *Clean Serif*, plus 5 accent colors and Sans/Serif typography.
+- **Free Export**: Save as PDF (A4 print layout), download standalone HTML, or copy plain text.
+- **Auto-Save**: Changes stay saved locally in your browser via `localStorage`.
 
-## Files
-- `index.html` — Page layout and form structure
-- `styles.css` — Responsive UI and A4 print styles
-- `app.js` — Live resume renderer, templates, smart parser, and exporters
+## Run Locally
+Open `index.html` directly in any browser — no build step or server required.
+
+## Live Demo
+Once GitHub Pages is enabled, this site is served automatically from the `main` branch root (`/`).

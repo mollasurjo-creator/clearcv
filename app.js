@@ -492,8 +492,12 @@
 </html>`;
   }
 
+  function getResumeSlug() {
+    return (state.fullName || "my-resume").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-resume";
+  }
+
   function downloadHtml() {
-    const slug = (state.fullName || "my-resume").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-resume";
+    const slug = getResumeSlug();
     const blob = new Blob([buildStandaloneHtml()], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -504,6 +508,68 @@
     a.remove();
     URL.revokeObjectURL(url);
     showToast(`Downloaded ${slug}-resume.html (Free)`);
+  }
+
+  // Export: Direct PDF Download (with print-dialog fallback if offline)
+  async function downloadPdf() {
+    const slug = getResumeSlug();
+    const fileName = `${slug}-resume.pdf`;
+    const sheet = $("#resumeSheet");
+    const buttons = ["#printPdfBtn", "#panelPdfBtn", "#downloadResumeTopBtn"]
+      .map((sel) => $(sel))
+      .filter(Boolean);
+
+    if (typeof window.html2pdf !== "function") {
+      showToast("Opening Save as PDF dialog...");
+      window.print();
+      return;
+    }
+
+    buttons.forEach((btn) => { btn.disabled = true; });
+    showToast("Preparing your PDF download...");
+
+    const stage = document.createElement("div");
+    stage.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;background:#fff;z-index:-1;";
+    const clone = sheet.cloneNode(true);
+    clone.style.transform = "none";
+    clone.style.margin = "0";
+    clone.style.boxShadow = "none";
+    clone.style.width = "794px";
+    clone.style.minHeight = "1123px";
+    stage.appendChild(clone);
+    document.body.appendChild(stage);
+
+    try {
+      const contentHeight = Math.max(1123, clone.scrollHeight);
+      await window.html2pdf()
+        .set({
+          margin: 0,
+          filename: fileName,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            width: 794,
+            windowWidth: 794
+          },
+          jsPDF: {
+            unit: "px",
+            format: [794, contentHeight],
+            orientation: "portrait",
+            hotfixes: ["px_scaling"]
+          }
+        })
+        .from(clone)
+        .save();
+      showToast(`Downloaded ${fileName}`);
+    } catch {
+      showToast("Opening Save as PDF dialog...");
+      window.print();
+    } finally {
+      stage.remove();
+      buttons.forEach((btn) => { btn.disabled = false; });
+    }
   }
 
   // Export: Plain Text
@@ -658,9 +724,12 @@
     });
 
     // Exports
-    $("#printPdfBtn").addEventListener("click", () => window.print());
-    $("#panelPdfBtn").addEventListener("click", () => window.print());
+    $("#printPdfBtn").addEventListener("click", downloadPdf);
+    $("#panelPdfBtn").addEventListener("click", downloadPdf);
+    $("#downloadResumeTopBtn").addEventListener("click", downloadPdf);
+    $("#printFallbackBtn").addEventListener("click", () => window.print());
     $("#downloadHtmlBtn").addEventListener("click", downloadHtml);
+    $("#panelHtmlBtn").addEventListener("click", downloadHtml);
     $("#copyTextBtn").addEventListener("click", copyPlainText);
     $("#copyTextTopBtn").addEventListener("click", copyPlainText);
 

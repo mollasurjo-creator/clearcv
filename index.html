@@ -34,10 +34,10 @@
         Auto-Fill from Message
       </button>
       <button class="btn btn-ghost" id="sampleBtn" title="Load a sample resume">Try Sample</button>
-      <button class="btn btn-outline" id="downloadHtmlBtn">Download HTML</button>
-      <button class="btn btn-primary" id="printPdfBtn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        Save as PDF
+      <button class="btn btn-outline" id="downloadHtmlBtn" title="Download resume as an HTML file">Download HTML</button>
+      <button class="btn btn-primary" id="printPdfBtn" title="Download your resume as a PDF file">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
       </button>
     </div>
   </header>
@@ -197,7 +197,8 @@
             <strong>Ready to export?</strong>
             <p>Everything is 100% free with zero watermarks.</p>
             <div class="export-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="panelPdfBtn">Save as PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" id="panelPdfBtn">Download PDF</button>
+              <button type="button" class="btn btn-outline btn-sm" id="panelHtmlBtn">Download HTML</button>
               <button type="button" class="btn btn-outline btn-sm" id="copyTextBtn">Copy Plain Text</button>
             </div>
           </div>
@@ -214,6 +215,11 @@
           <span class="completion-pill" id="completionPill">100% Ready</span>
         </div>
         <div class="preview-tools">
+          <button type="button" class="tool-btn tool-btn-download" id="downloadResumeTopBtn" title="Download your resume as a PDF file">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Resume
+          </button>
+          <button type="button" class="tool-btn" id="printFallbackBtn" title="Print or Save as PDF using browser dialog">Print</button>
           <button type="button" class="tool-btn" id="copyTextTopBtn">Copy Text</button>
           <button type="button" class="tool-btn is-active" id="zoomFitBtn">Fit</button>
           <button type="button" class="tool-btn" id="zoomFullBtn">100%</button>
@@ -259,6 +265,7 @@ Experience: Junior Web Developer at BrightWeb Studio (2024 - Present)
   <!-- Toast -->
   <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js" defer></script>
   <script src="app.js"></script>
 </body>
 </html>

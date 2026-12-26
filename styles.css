@@ -198,7 +198,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .export-box strong { font-size: 0.86rem; color: var(--brand); }
 .export-box p { margin: 0.2rem 0 0.75rem; font-size: 0.76rem; color: var(--muted); }
-.export-actions { display: flex; gap: 0.5rem; }
+.export-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* Preview Panel */
 .preview-panel {
@@ -213,13 +213,20 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .preview-status { display: flex; align-items: center; gap: 0.55rem; font-size: 0.76rem; font-weight: 600; color: #334155; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
 .completion-pill { background: #fff; color: #0f766e; padding: 0.14rem 0.5rem; border-radius: 999px; font-size: 0.7rem; }
-.preview-tools { display: flex; gap: 0.3rem; }
+.preview-tools { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
 .tool-btn {
-  padding: 0.26rem 0.6rem; border: 1px solid transparent; border-radius: 6px;
+  display: inline-flex; align-items: center; gap: 0.32rem;
+  padding: 0.28rem 0.62rem; border: 1px solid transparent; border-radius: 6px;
   background: transparent; font-size: 0.72rem; font-weight: 600; color: #475569; cursor: pointer;
 }
 .tool-btn:hover { background: rgba(255,255,255,0.5); }
 .tool-btn.is-active { background: #fff; color: var(--text); border-color: #cbd5e1; }
+.tool-btn-download {
+  background: var(--brand); color: #fff; border-color: var(--brand);
+  padding: 0.32rem 0.75rem;
+}
+.tool-btn-download:hover { background: var(--brand-hover); }
+.tool-btn-download:disabled, .btn:disabled { opacity: 0.65; cursor: wait; }
 
 .paper-stage {
   flex: 1; overflow: auto; padding: 1.75rem;

@@ -373,3 +373,126 @@ button, input, textarea, select { font: inherit; color: inherit; }
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
 }
+
+/* =================================
+   ClearCV - Mobile Optimization
+   ================================= */
+
+@media screen and (max-width: 600px) {
+
+  /* Prevent unwanted horizontal scrolling */
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Header layout */
+  .app-header {
+    height: auto;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .header-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-actions .btn {
+    flex: 1 1 130px;
+    justify-content: center;
+  }
+
+  /* Intro section */
+  .helper-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  /* Form fields */
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-scroll {
+    padding: 14px;
+  }
+
+  /* Navigation tabs */
+  .tab-btn {
+    font-size: 0.68rem;
+    padding: 12px 2px;
+  }
+
+  /* Resume templates */
+  .template-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tpl-card {
+    min-width: 0;
+    padding: 5px;
+  }
+
+  .tpl-card span {
+    font-size: 0.65rem;
+    text-align: center;
+  }
+
+  /* Resume preview */
+  .preview-panel {
+    min-width: 0;
+  }
+
+  .paper-stage {
+    overflow-x: auto;
+    padding: 12px;
+  }
+
+  .preview-toolbar {
+    height: auto;
+    min-height: 44px;
+    padding: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Comfortable touch controls */
+  button {
+    min-height: 40px;
+  }
+
+  .field input,
+  .field textarea {
+    font-size: 16px;
+  }
+
+  .panel-footer-tip {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+/* Extra-small phones */
+@media screen and (max-width: 380px) {
+
+  .modal-dialog {
+    padding: 1rem;
+  }
+
+  .export-actions {
+    flex-direction: column;
+  }
+
+  .export-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+}
+

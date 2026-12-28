@@ -1,17 +1,94 @@
-# ClearCV — Free Automatic Resume Builder
+ClearCV 🌍
 
-A free, plain-English resume builder that turns your details into a clean, print-ready resume right inside your browser. No login, no fees, and no data leaves your device.
+Free. Simple. Professional. Open Source.
 
-## Features
-- **Auto-Fill from Message**: Paste your details in plain English and generate a structured resume instantly.
-- **Step-by-Step Editor**: Edit Personal info, Work Experience, Education, Skills, Projects, Languages, and Certificates with live preview.
-- **Auto-Write Summary**: Generate a clear professional summary directly from your role, skills, and education.
-- **3 Clean Templates**: *Modern Classic*, *Sidebar Split*, and *Clean Serif*, plus 5 accent colors and Sans/Serif typography.
-- **Free Export**: One-click **Download Resume / Download PDF**, standalone HTML download, print dialog fallback, or copy plain text.
-- **Auto-Save**: Changes stay saved locally in your browser via `localStorage`.
+Create a professional resume in minutes with ClearCV. No subscription, no account, and no watermark.
 
-## Run Locally
-Open `index.html` directly in any browser — no build step or server required.
+🚀 "Use ClearCV Online" (https://mollasurjo-creator.github.io/clearcv/)
 
-## Live Demo
-Once GitHub Pages is enabled, this site is served automatically from the `main` branch root (`/`).
+✨ Features
+
+- 📝 Live resume editing and preview
+- 🎨 Multiple professional resume templates
+- 🌈 Custom accent colours and typography
+- 📄 Download resumes as PDF
+- 💾 Automatic browser saving
+- 📱 Responsive interface
+- 🔒 Privacy-focused, browser-based experience
+- 🌍 Free and open source
+
+🖥️ Live Demo
+
+Website: https://mollasurjo-creator.github.io/clearcv/
+
+🛠️ Technologies
+
+- HTML5
+- CSS3
+- JavaScript
+- Browser Local Storage
+- GitHub Pages
+
+📥 Run Locally
+
+Clone the repository:
+
+git clone https://github.com/mollasurjo-creator/clearcv.git
+
+Open the project folder:
+
+cd clearcv
+
+Open "index.html" in your browser.
+
+No installation or build tools are required.
+
+📂 Project Structure
+
+clearcv/
+├── index.html
+├── styles.css
+├── app.js
+├── README.md
+└── LICENSE
+
+🔐 Privacy
+
+ClearCV is designed to work directly in your browser.
+
+Resume information is saved locally in browser storage. It is not automatically synchronized between devices.
+
+Avoid entering sensitive personal information on shared devices.
+
+🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork this repository.
+2. Create a new branch.
+3. Make your improvements.
+4. Test your changes.
+5. Submit a Pull Request.
+
+Help us make resume creation easier for everyone.
+
+📜 Licence
+
+ClearCV is licensed under the MIT License.
+
+See the "LICENSE" (LICENSE) file for details.
+
+⭐ Support ClearCV
+
+If you find ClearCV useful:
+
+- Give this repository a star.
+- Share it with friends.
+- Report bugs.
+- Contribute improvements.
+
+---
+
+Made with ❤️ for job seekers around the world.
+
+© 2026 ClearCV
